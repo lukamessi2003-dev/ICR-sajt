@@ -1,0 +1,210 @@
+/* POCETNA */
+/* navigacija */
+
+.navbar-nav .nav-link {
+    font-family: "Merriweather", serif; /* Postavite željeni font */
+}
+
+/*ul.navbar-nav>li.nav-item-dropdown>.dropdown-menu>li a {
+    letter-spacing: 0.15rem;
+}*/
+
+.primarna-pozadina {  /*boja navigacije*/
+    background-color: #eee !important;
+}
+
+.primarna-boja-slova , .primarna-boja-slova a{ /* za boju reci u navigaciji (a je active)*/
+    color: black !important;
+}
+
+/* .nav-link:hover {  reci u navbaru, pocetna, brend, parfemi, galerija, onama, kontakt
+    color: black !important;
+    font-weight: bold;
+} */
+
+/* kraj navigacije !!!!!!*/
+
+.active {       /*koja je strana aktivna*/
+    color: black !important;
+    font-weight: bolder !important; 
+}
+
+.card-img-top {     /*Za ff, replay, buzz kako izgleda logo*/
+    object-fit: contain;
+    width: 100%;
+}
+
+.btn.btn-outline-dark { /*Dugmad na Početnoj strani*/
+    font-size: 20px; 
+    padding: 10px 20px; /*povecam dugme*/
+    transition: transform 0.2s ease-in-out;
+    /*background-color: black;
+    color: white;      Nema potrebe za ovim jer je ovo lokalna "promenljiva" u bootstrapu i sama po sebi ima ove vrednosti */ 
+}
+
+.btn.btn-outline-dark:hover { /*Dugmad na Početnoj strani*/
+    transform: scale(1.1);
+    /*background-color: black;
+    color: white;      Nema potrebe za ovim jer je ovo lokalna "promenljiva" u bootstrapu i sama po sebi ima ove vrednosti */ 
+}
+
+/* KRAJ POCETNE !!!!!!*/
+
+
+h1{
+    font-family: "Merriweather", serif;
+}
+
+h2{
+    font-family: "Merriweather", serif;
+}
+
+h4{
+    font-family: "Merriweather", serif;
+}
+
+.iphone{
+    font-family: "Merriweather", serif;
+    font-size: large;
+}
+
+
+/* galerija */
+
+/*.customs{
+    transition: transform 0.2s ease-in-out;
+}
+
+.customs:hover{
+    transform: scale(1.1);
+}*/
+.customs {      /*customS je za galeriju, slike kada kliknem galerija dok NE udjem u njih*/
+    height: auto;
+    width: auto;
+    overflow: hidden;
+    display: inline-block;
+    align-items: center;
+    object-fit: contain;
+    transition: transform 0.2s ease-in-out;
+}
+.customs:hover{
+    transform: scale(1.1);
+}
+
+.customs img{   /*customS je za galeriju, slike kada kliknem galerija dok NE udjem u njih*/
+    width: auto;
+    height: 100%;
+    object-fit: cover;
+    margin: auto;
+    display: block;
+}
+.lb-container {     /*za kontejner bele boje u galeriji (nalazi se kada kliknes sliku pa iza nje)*/
+    display: flex;
+    align-items: center;
+    /*padding: 2rem;*/
+    justify-content: center; /*vertikalno na sredini*/
+    /*height: 100vh;*/
+} 
+
+.lb-outerContainer { /*za menjanje stila pop up windowa slike*/
+    max-width: 1024px !important;
+    max-height: 575px !important;
+}
+  
+/*.lb-outerContainer {        /*ovo je za kvadrat gde su slike
+    width: auto !important;
+    height: auto !important;
+}*/
+
+.lb-image {         /*kada kliknes na sliku, pa kolika ce slika da bude*/
+    width: 1024px !important;
+    height: 575px !important;
+}
+/* kraj galerije !!!!!!*/
+
+
+/* anketa */
+.anketa{    /*dugme*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    padding-bottom: 71px; /*prosor od dugmeta do footera*/
+}
+
+.anketa button{     /*dugme*/
+    width: 200px;
+    font-size: 18px;
+}
+
+label {
+    font-size: 18px; /* Veličina fonta */
+}
+
+.pitanje-label {
+    font-size: 18px; /* Veličina fonta */
+    font-family: "Merriweather", serif;
+    font-weight: bold;
+}
+
+.btn.btn-success { /*Dugmad na Početnoj strani*/
+    font-size: 20px; 
+    padding: 10px 20px; /*povecam dugme*/
+    transition: transform 0.2s ease-in-out;
+}
+
+.btn.btn.btn-success:hover { /*Dugmad na Početnoj strani*/
+    transform: scale(1.1);
+}
+
+.btn.btn-warning { /*Dugmad na Početnoj strani*/
+    font-size: 20px; 
+    padding: 10px 20px; /*povecam dugme*/
+    transition: transform 0.2s ease-in-out;
+}
+
+.btn.btn.btn-warning:hover { /*Dugmad na Početnoj strani*/
+    transform: scale(1.1);
+}
+
+/* kraj ankete !!!!!!*/
+
+
+/* footer */
+footer {
+    position: absolute;
+    background-color: black;
+    margin-top: 2rem;  
+    width: 100%;
+    padding: 2rem;
+    color: white;
+    
+    /*display: flex;
+    flex-direction: column;
+    bottom: 0;
+    padding-top: 20px;*/
+}
+
+/*footer:hover{ ovo ne radi za sve zato sto su vecina stvari u footeru linkovi, samo adresa nije link i na njoj jedino radi
+    color: blue;
+}*/
+
+footer a{   /*ovo je za onama, usluge, mapa, faq, kontakt, @, broj*/
+    color: white;
+    transition: color 0.4s ease-in; /*sta je ovo*/
+    padding: 0.2rem;
+    letter-spacing: 0.2rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+/*footer a:hover {
+    color: black;
+    text-decoration: none;
+}*/
+
+footer p { /*ovo je za lokaciju u footeru*/
+    letter-spacing: 0.2rem;
+    text-transform:  uppercase;
+}
+/* kraj footera !!!!!!*/

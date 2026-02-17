@@ -1,0 +1,591 @@
+$(document).ready(function () {
+
+    $('.serbian').show();
+    $('.english').hide();
+    $url= window.location.href;
+    $splitUrl = $url.split('/');
+    if($splitUrl[3]=='?lang=en'){
+        $('.serbian').hide();
+        $('.english').show();
+    }
+
+    $('.fa-times').hide();
+    //Anketa dugmad
+    $('.totalpoll-buttons-vote').html('Pošalji odgovore');
+    $('.totalpoll-buttons-results').html('Rezultati');
+    $('.totalpoll-buttons-continue').html('Vidite rezultate');
+
+
+    // Nav
+    
+    if (window.innerWidth > 780) {
+    
+        $('#menu-menu-1 li').on('mouseenter', function(){
+          $(this).find('ul').addClass('active-menu');
+
+            });
+        
+        $('#menu-menu-1 li').on('mouseleave', function(){
+          $(this).find('ul').removeClass('active-menu');
+            });
+        }
+
+    if (window.innerWidth < 780) {
+
+        $('#menu-menu-1 li').on('click', function(){
+            $(this).find('ul').toggleClass('active-menu');
+
+        });
+    }
+    //Nav ENG
+    if (window.innerWidth > 780) {
+
+        $('#menu-menu-1-english li').on('mouseenter', function(){
+            $(this).find('ul').addClass('active-menu');
+
+        });
+
+        $('#menu-menu-1-english  li').on('mouseleave', function(){
+            $(this).find('ul').removeClass('active-menu');
+        });
+    }
+
+    if (window.innerWidth < 780) {
+
+        $('#menu-menu-1-english  li').on('click', function(){
+            $(this).find('ul').toggleClass('active-menu');
+
+        });
+    }
+    
+        //BUTTON GO TO TOP
+    //Get the button
+    var mybutton = document.getElementById("myBtn");
+
+    // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+
+    
+    
+        $('.slajderPocetna').owlCarousel({
+            loop:true,
+            items : 1,
+            margin:10,
+            nav:true,
+            dots: false,
+            navText: ["<i class='fal fa-chevron-left'></i>", "<i class='fal fa-chevron-right'></i>"],
+            responsive:{
+                0:{
+                    items:1
+                },
+                600:{
+                    items:1
+                },
+                1000:{
+                    items:1
+                }
+            }
+        })
+        $('.brendovi').owlCarousel({
+            center: true,
+            items:1,
+            loop:true,
+            margin:20,
+            nav:false,
+            dots:false,
+            autoplay: true,
+            slideTransition: 'linear',
+            autoplayTimeout: 6000,
+            autoplaySpeed: 6000,
+            autoplayHoverPause: true,
+            responsive:{
+                0:{
+                    items:3
+                },
+                600:{
+                    items:6
+                },
+                1000:{
+                    items:8
+                }
+            }
+        });
+    $('.brendBanerManji').owlCarousel({
+        items:1,
+        loop:true,
+        margin:20,
+        nav:false,
+        dots:false,
+        responsive:{
+            0:{
+                items:1,
+                dots: true
+            },
+            600:{
+                items:1
+            },
+            1000:{
+                items:2
+            }
+        }
+    });
+
+    $('#green-slider-one').owlCarousel({
+        items:1,
+        loop:true,
+        margin:20,
+        nav:true,
+        dots:true,
+        navText: ["<i class='fal fa-chevron-left'></i>", "<i class='fal fa-chevron-right'></i>"],
+        responsive:{
+            0:{
+                items:1,
+                dots: true
+            },
+            500:{
+                items:2
+            },
+            768:{
+                items:3
+            },
+            1000:{
+                items:4
+            }
+        }
+    });
+
+
+
+    
+        $( ".sekcijaHrana" ).mouseover(function() {
+
+             $(".backgroundHover").show();
+          });
+          $( ".sekcijaHrana" ).mouseout(function() {
+
+             $(".backgroundHover").hide();
+          });
+
+    // Mob nav
+    
+    $('#menu-menu-1 li').click(function() {
+        $(this).toggleClass('open-nav');
+        $(this).find('ul').slideToggle();
+        var className = $(this).attr('class');
+        // console.log(className);
+        if($('#menu-menu-1 li').hasClass('menuActive')){
+            $(this).removeClass('menuActive');
+        }
+        else{
+            $(this).addClass('menuActive');
+        }
+      })
+
+    // Mob nav
+
+    $('#menu-menu-1-english li').click(function() {
+        $(this).toggleClass('open-nav');
+        $(this).find('ul').slideToggle();
+        var className = $(this).attr('class');
+        // console.log(className);
+        if($('#menu-menu-1-english li').hasClass('menuActive')){
+            $(this).removeClass('menuActive');
+        }
+        else{
+            $(this).addClass('menuActive');
+        }
+    })
+
+      $('.nav-btn .fa-grip-lines').click(function() {
+        $('.nav').show();
+        $('.nav').addClass('object-non-visible wow fadeInLeft animated')
+        $('.nav-btn .fa-grip-lines').hide();
+          $('.nav-btn .fa-times').show();
+          $('.pretraga').css('display', 'none');
+          $('.headerLine').css('display', 'flex');
+          $('.iconX').css('display', 'none');
+          $('.searchIcon').css('display', 'block');
+
+      })
+    $('.nav-btn .fa-times').click(function() {
+        $('.nav').hide();
+        $('.nav-btn .fa-grip-lines').show();
+        $('.nav-btn .fa-times').hide();
+
+    })
+    $('.anketa1').hide();
+    $('.anketa2').hide();
+    $('.toggleTab1').click(function(){
+        $('.anketa1').slideToggle();
+        $anketa2Style= $('.anketa2').attr("style");
+        if($anketa2Style==""){
+            $('.anketa2').hide();
+        }
+    })
+    
+// FORMA ANKETA
+    $('#field_3_12').hide();
+    $('select[name="input_14"]').change(function(){
+        $value=$('select[name="input_14"]').val();
+        console.log($value)
+        if($value=='Higijena/Čišćenje'){
+            $('#field_3_12').show();
+        }
+        else{
+            $('#field_3_12').hide();
+        }
+    })
+
+    $('.toggleTab2').click(function(){
+        $('.anketa2').slideToggle();
+        $anketa1Style= $('.anketa1').attr("style");
+        if($anketa1Style==""){
+            $('.anketa1').hide();
+        }
+    })
+    $(document).scroll(function() {
+        if($(document).scrollTop() > 150) {
+            $('header').addClass('header_scroll');
+    
+        }
+        else {
+            $('header').removeClass('header_scroll');
+        }
+    }); 
+    // $( window ).resize(function() {
+    //     if($( window ).width() <= 768) {
+    //         //  $(".toggle").slideUp();
+    //         $(".trigger").click(function(){
+    //             $(this).next(".toggle").slideToggle("slow");
+    //           });
+    //     }
+    // });
+    $(".searchIcon").click(function(){
+        $('.pretraga').css('display', 'flex');
+        $('.headerLine').css('display', 'none');
+        $('.searchIcon').css('display', 'none');
+        $('.iconX').css('display', 'block');
+        $('.search-field').focus();
+
+    })
+    $(".iconX").click(function(){
+        $('.pretraga').css('display', 'none');
+        $('.headerLine').css('display', 'flex');
+        $('.iconX').css('display', 'none');
+        $('.searchIcon').css('display', 'block');
+
+    })
+    
+    if (window.innerWidth < 780) {
+        $(".trigger").click(function(){
+            $(this).next(".toggle").slideToggle("slow");
+
+            var className = $(this).attr('class');
+            // console.log(className);
+            if(className=="trigger h3active"){
+                $(this).removeClass('h3active');
+            }
+            else{
+                $(this).addClass('h3active');
+            }
+          });
+        $(".searchIcon").click(function(){
+            $('.pretraga').css('display', 'flex');
+            $('.headerLine').css('display', 'none');
+            $('.searchIcon').css('display', 'none');
+            $('.iconX').css('display', 'block');
+            $('.search-field').focus();
+            $('.nav').hide();
+            $('.nav-btn .fa-grip-lines').show();
+            $('.nav-btn .fa-times').hide();
+
+        })
+
+    }
+
+
+    })
+
+// OWL CAROUSEL ON HOME PAGE
+$(document).ready(function () {
+    var $owlZabava = $('.sekcijaZabava').owlCarousel({
+        loop:true,
+        items : 1,
+        margin:20,
+        mouseDrag:true,
+        nav:false,
+        dots: false,
+        responsive:{
+            0:{
+                items:1.1
+            },
+            600:{
+                items:1.1
+            },
+            1000:{
+                items:3,
+                mouseDrag:false
+            }
+        }
+    })
+    $owlZabava.trigger('refresh.owl.carousel');
+})
+//OWL CAROUSEL ON BREND SINGLE PAGE
+$(document).ready(function () {
+
+    var $owlSimilarBrends = $('.similarBrends').owlCarousel({
+        loop:true,
+        items : 1,
+        margin:10,
+        nav:true,
+        dots: false,
+        autoplay: true,
+        slideTransition: 'linear',
+        autoplayTimeout: 6000,
+        autoplaySpeed: 6000,
+        autoplayHoverPause: true,
+        navText: ["<i class='fal fa-chevron-left'></i>", "<i class='fal fa-chevron-right'></i>"],
+        responsive:{
+            0:{
+                items:1.5
+            },
+            600:{
+                items:1,
+
+            },
+            1000:{
+                items:4
+            }
+        }
+    })
+    $owlSimilarBrends.trigger('refresh.owl.carousel');
+})
+//GALERIJA O NAMA STRANA
+$(document).ready(function () {
+$(".fancybox").fancybox();
+$('#about-us-slider').on('initialized.owl.carousel changed.owl.carousel', function (e) {
+    if (!e.namespace) {
+        return;
+    }
+    var carousel = e.relatedTarget;
+    $('.slider-counter').text(carousel.relative(carousel.current()) + 1 + '|' + carousel.items().length);
+}).owlCarousel({
+    margin: 0,
+    center: true,
+    loop: true,
+    dots: true,
+    autoplay: false,
+    autoplayTimeout: 5000,
+    autoplayHoverPause: false,
+    responsive: {
+        0: {
+            items: 1
+        },
+        768: {
+            items: 2,
+            margin: 0,
+        },
+        1000: {
+            items: 3,
+        }
+    }
+});
+});
+
+//MAPIRANJE
+$(document).ready(function () {
+    $('#prizemlje').addClass('activeSpratovi');
+    $('#prviSprat').click(function (){
+        $('.prviSprat').css('display', 'block');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#prviSprat').addClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+
+    });
+    $('#prizemlje').click(function (){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'block');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#prizemlje').addClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+
+    });
+
+    $('#drugiSprat').click(function (){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'block');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#drugiSprat').addClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+
+    });
+    $('#treciSprat').click(function (){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'block');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#treciSprat').addClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+
+    });
+    $('#cetvrtiSprat').click(function (){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'block');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').addClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+    });
+
+    $('#minusJedanSprat').click(function (){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'block');
+        $('#minusJedanSprat').addClass('activeSpratovi');
+
+    });
+
+//    ----------------------------------------------   //
+    // Active class for flors
+    var url = window.location.href;
+    var urlSplit = url.split('/');
+    var filterValue = urlSplit[4];
+    console.log(filterValue);
+    if(filterValue=="#prikazPrizemlja"){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'block');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#prizemlje').addClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+    }
+    if(filterValue=='#prikazPrvogSprata'){
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('.prviSprat').css('display', 'block');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#prviSprat').addClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+    }
+    if(filterValue=="#prikazDrugogSprata"){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'block');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#drugiSprat').addClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+    }
+    if(filterValue=="#prikazTrecegSprata"){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'block');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#treciSprat').addClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+    }
+    if(filterValue=="#prikazCetvrtogSprata"){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'block');
+        $('#cetvrtiSprat').addClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'none');
+        $('#minusJedanSprat').removeClass('activeSpratovi');
+    }
+    if(filterValue=="#prikazMinusJedanSprat"){
+        $('.prviSprat').css('display', 'none');
+        $('.prizemlje').css('display', 'none');
+        $('.drugiSprat').css('display', 'none');
+        $('.treciSprat').css('display', 'none');
+        $('.cetvrtiSprat').css('display', 'none');
+        $('#cetvrtiSprat').removeClass('activeSpratovi');
+        $('#treciSprat').removeClass('activeSpratovi');
+        $('#prviSprat').removeClass('activeSpratovi');
+        $('#prizemlje').removeClass('activeSpratovi');
+        $('#drugiSprat').removeClass('activeSpratovi');
+        $('.minusJedanSprat').css('display', 'block');
+        $('#minusJedanSprat').addClass('activeSpratovi');
+    }
+})
+

@@ -1,0 +1,68 @@
+$color_1: black;
+$font-family_1: "Merriweather", serif;
+$background-color_1: #eee;
+
+.navbar-nav {
+	.nav-link {
+		font-family: $font-family_1;
+	}
+}
+
+.primarna-pozadina {
+	background-color: $background-color_1 !important;
+}
+
+.primarna-boja-slova {
+	color: $color_1 !important;
+	a {
+		color: $color_1 !important;
+	}
+}
+
+$font-family_1: "Merriweather", serif;
+
+.anketa {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 50px;
+	padding-bottom: 71px;
+	button {
+		width: 200px;
+		font-size: 18px;
+	}
+}
+
+label {
+	font-size: 18px;
+}
+
+.pitanje-label {
+	font-size: 18px;
+	font-family: $font-family_1;
+	font-weight: bold;
+}
+
+.btn.btn-success {
+	font-size: 20px;
+	padding: 10px 20px;
+	transition: transform 0.2s ease-in-out;
+}
+
+.btn.btn.btn-success {
+	&:hover {
+		transform: scale(1.1);
+	}
+}
+
+.btn.btn-warning {
+	font-size: 20px;
+	padding: 10px 20px;
+	transition: transform 0.2s ease-in-out;
+}
+
+.btn.btn.btn-warning {
+	&:hover {
+		transform: scale(1.1);
+	}
+}

@@ -1,0 +1,56 @@
+.navbar-nav .nav-link {
+  font-family: "Merriweather", serif;
+}
+
+.primarna-pozadina {
+  background-color: #eee !important;
+}
+
+.primarna-boja-slova {
+  color: black !important;
+}
+.primarna-boja-slova a {
+  color: black !important;
+}
+
+.anketa {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  padding-bottom: 71px;
+}
+.anketa button {
+  width: 200px;
+  font-size: 18px;
+}
+
+label {
+  font-size: 18px;
+}
+
+.pitanje-label {
+  font-size: 18px;
+  font-family: "Merriweather", serif;
+  font-weight: bold;
+}
+
+.btn.btn-success {
+  font-size: 20px;
+  padding: 10px 20px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.btn.btn.btn-success:hover {
+  transform: scale(1.1);
+}
+
+.btn.btn-warning {
+  font-size: 20px;
+  padding: 10px 20px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.btn.btn.btn-warning:hover {
+  transform: scale(1.1);
+}/*# sourceMappingURL=stil.css.map */
